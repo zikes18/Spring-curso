@@ -3,13 +3,15 @@ package br.com.senai.jseries.service;
 import br.com.senai.jseries.model.DadosSerie;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ConverteDados implements IConverteDados{
     //objeto para serialização e desserialização
     private ObjectMapper mapper = new ObjectMapper();
 
     @Override
-    public <T> T obterdados(String json, Class<T> classe) {
+    public <T> T obterDados(String json, Class<T> classe) {
         try{
             return mapper.readValue(json, classe);
         }catch (JsonProcessingException e){
